@@ -23,7 +23,7 @@ main{max-width:720px;margin:0 auto;padding:16px 16px 40px;display:grid;gap:14px}
 header{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
 h1{font-size:22px;line-height:1.1;margin:0}
 #st{font-size:13px;color:var(--mute)}
-.stage{position:relative;background:#000;border-radius:18px;overflow:hidden;aspect-ratio:3/4;display:grid;place-items:center}
+.stage{position:relative;background:#000;border-radius:18px;overflow:hidden;height:min(58vh,560px);display:grid;place-items:center}
 .stage canvas{width:100%;height:100%;object-fit:contain;display:block}
 .stage video{display:none}
 #ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:var(--mute)}
@@ -42,6 +42,7 @@ input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
 .cfg label{display:flex;justify-content:space-between;font-size:14px;color:var(--mute)}
 .cfg input{width:100%;accent-color:var(--acc);height:32px}
 #msg{font-size:14px;color:var(--mute);margin:0}
+#msg:empty{display:none}
 #msg.warn{color:var(--acc)}
 .note{font-size:13px;color:var(--mute);margin:0}
 </style>
@@ -51,22 +52,22 @@ input[type=file]{position:absolute;width:1px;height:1px;opacity:0}
   <div class="stage">
     <canvas id="cv"></canvas>
     <video id="vd" playsinline muted></video>
-    <div id="ph"><div><b>Aponte e conte</b>Tire uma foto, grave um vídeo curto ou ligue a câmera ao vivo.</div></div>
+    <div id="ph"><div><b>Aponte e conte</b>Toque em <b style="display:inline;color:var(--acc)">Câmera ao vivo</b> logo abaixo.</div></div>
     <div class="count"><strong id="now">–</strong><span>pessoas agora</span></div>
   </div>
+
+  <div class="row">
+    <button id="bLive" class="wide">● Câmera ao vivo</button>
+    <label class="btn ghost" for="fPhoto">📷 Foto<input id="fPhoto" type="file" accept="image/*" capture="environment"></label>
+    <label class="btn ghost" for="fVideo">🎥 Vídeo<input id="fVideo" type="file" accept="video/*" capture="environment"></label>
+  </div>
+  <p id="msg"></p>
 
   <div class="stats">
     <div><b id="peak">0</b><span>pico na cena</span></div>
     <div><b id="uniq">0</b><span>rastreadas (estim.)</span></div>
     <div><b id="fps">–</b><span>quadros/s</span></div>
   </div>
-
-  <div class="row">
-    <label class="btn" for="fPhoto">📷 Foto<input id="fPhoto" type="file" accept="image/*" capture="environment"></label>
-    <label class="btn ghost" for="fVideo">🎥 Vídeo<input id="fVideo" type="file" accept="video/*" capture="environment"></label>
-    <button id="bLive" class="ghost wide">Câmera ao vivo</button>
-  </div>
-  <p id="msg"></p>
 
   <div class="cfg">
     <label for="thr"><span>Sensibilidade (confiança mínima)</span><b id="thrV">50%</b></label>
@@ -190,7 +191,7 @@ async function start(label){
 function stop(keepStream){
   running=false;vd.pause();
   if(stream&&!keepStream){stream.getTracks().forEach(t=>t.stop());stream=null}
-  $('bLive').textContent='Câmera ao vivo';
+  $('bLive').textContent='● Câmera ao vivo';
 }
 
 $('thr').addEventListener('input',e=>{minScore=e.target.value/100;$('thrV').textContent=e.target.value+'%'});
